@@ -1,0 +1,31 @@
+\subsubsection*{Question 1. Neural Networks(10/\totalpoints marks)}
+Consider a fully connected feedforward neural network shown in Figure \ref{fig:nn}.
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img/NN.PNG}
+    \caption{A 2-layer 2 input and 2 output MLP Network}
+    \label{fig:nn}
+\end{figure}
+Let $\mathbf{U}^{(l)} = \left[ u_{j,i}^{(l)}\right]$be the weight matrix and $\bvec{b}^{(l)} = \left[ b_j^{(l)}\right]$ be the column weight vector for the bias terms for node j in layer $l$, where $i, j = 1, 2$. Assume the hidden layer uses ReLU activation functions and the output layer uses the sigmoid activation function.  
+\begin{enumerate}
+    \item (2 marks) Write each layer's output in vectorized form given the input is $\bvec x \in \mathbb{R}^2$. Note the intermediate variables $a_i^{(l)}$ and $z_i^{(l)}$ form vectors of 
+    $\bvec a^{(l)} = \left[a_1^{(l)}~~~a_2^{(l)}\right]^T$ and 
+    $\bvec z^{(l)} = \left[z_1^{(l)}~~~z_2^{(l)}\right]^T$~. 
+
+    \item (5 marks) Let $\mathcal{L}(\bvec y, \bvec t))$ be the loss function, where $\bvec y \in \mathbb{R}^2$ is the output of the network and $\bvec t \in \mathbb{R}^2$ is the true output given input $\bvec x$ in the training set.  
+    Let 
+    $\delta_i^{(l)} \equiv \frac{\partial \mathcal{L}}{\partial z_i^{(l)}}$. Derive the mathematical expression of $\boldsymbol \delta^{(l)} = \left[ \delta_1^{(l)}~~~\delta_2^{(l)}\right]^T$ we need in the backpropagation for $l = 1, 2$, starting back ward from $l=2$.  
+    
+    \item (3 marks) Using matrix-vector form to express the gradient of the loss function with respect to the weight matrices $\mathbf U^{(l)}$ and bias weight vectors $\bvec b^{(l)}$ for $l = 1, 2$, starting backward from $l = 2$ in terms of $\boldsymbol {\delta}^{(k)}$, $\mathbf U^{(h)}$, $\bvec b^{(h)}$ and the derivatives of ReLU function with respect to $\bvec z^{(p)}$, where $k,h,p$ are indices of a layer and you should express them in terms of $l$. Hint: $\mathbb{I}(e)$, the binary indicator function, returns true iff condition $e$ is true and false otherwise.
+    $$
+    \mathbb{I}(e) =
+        \begin{cases} 
+            1 & \text{if } e \text{ is true}, \\
+            0 & \text{if } e \text{ is false}.
+        \end{cases}
+    $$
+    Regarding ReLU function's derivative at point zero, analytically it is undefined; we may  set it to zero in this question, which is the general practice in implementation.
+\end{enumerate}
+\begin{solution}
+    \input{soln/q_soln}
+\end{solution}

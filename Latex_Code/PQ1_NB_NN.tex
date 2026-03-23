@@ -1,0 +1,83 @@
+\subsubsection*{Lab 7. Text Classification using Naive Bayes and Neural Networks (20/{\totalpoints} points)}
+
+{\bf Overview}
+
+In our lectures, we discussed the Bag-of-Words (BoW) model, a fundamental technique for converting raw text into a numerical format that machine learning models can understand. Specifically, we focused on using a binary (0/1) representation to indicate the presence or absence of a word. In this programming question, you will apply this concept and then compare a classic probabilistic model (Naive Bayes) against a modern neural network (MLP) for a binary document classification problem. 
+
+By the end of this assignment, you will be able to:
+\begin{itemize}
+    \item Use sklearn's \verb|CountVectorizer| to create a binary feature matrix.
+    \item Train and evaluate a Binary Naive Bayes classifier using sklearn's \verb|BernoulliNB| 
+    \item Build, train, and evaluate a simple Multilayer Perceptron (MLP) using PyTorch.
+    \item Write an analysis comparing the models based on their performance (accuracy, precision, recall) and their computational trade-offs (training time).
+\end{itemize}
+
+{\bf Problem and Dataset}
+
+The task is to build a classifier that can predict whether a given abstract of a scientific paper is in ``CS" or ``Psychology". This is a classic binary text classification problem.
+
+We have sampled the World of Science dataset and created three datasets with small, medium, and large sizes.  Column \verb|Y1| is the label and column \verb|Abstract| is the abstract of the paper. 
+\begin{itemize}
+    \item \verb|Y1| 0 represents CS.
+    \item \verb|Y1| 2 represents Psychology.
+\end{itemize}
+
+{\bf Procedure}
+
+\begin{enumerate}
+    \item Download the .csv files from Quercus and loat them into your program. You will use sklearn's \verb|train_test_split()| to hold 20\% of the data as the test set and the remaining data as the training set. 
+    \item   Use sklearn to create the feature matrix. 
+    From \verb|sklearn.feature_extraction.text|, import \verb|CountVectorizer|.
+    We will use \verb|CountVectorizer| with the \verb|binary=True|, 
+    \verb|stop_words=`english'| to make our features binary and remove
+    common words (e.g., ``the", ``a", ``is").  
+
+    To Create Feature Matrices, assume the \verb|CounterVectorizer| object is \verb|vectorizer|, 
+    \verb|X_train| is a list of text strings, and
+    \verb|y_train| is a list of labels (0 or 2),
+    you will use the following code snippet.
+    \begin{verbatim}
+X_train_binary = vectorizer.fit_transform(X_train)
+X_test_binary = vectorizer.transform(X_test)
+    \end{verbatim}
+    \item Build, train and evaluate the Binary Naive Bayes model using the small, medium, and large datasets.
+    \begin{itemize}
+        \item From \verb|sklearn.naive_bayes|, import \verb|BernoulliNB|.
+        \item Initialize the model: \verb|nb_model = BernoulliNB()| with appropriate input arguments.
+        \item Train the model by calling \verb|nb_model.fit()| with appropriate arguments.  
+        \item Make predictions by calling \verb|y_pred_nb = nb_model.predict()| with appropriate arguments.
+        \item Evaluate the model: From \verb|sklearn.metrics|, import \verb|classification_report|. Print the report for \verb|y_test| and \verb|y_pred_nb| and the training time.
+    \end{itemize}
+    \item Build, train, and evevaluate the MLP using the small, medium,and large datasets. You may start from \href{https://pytorch.org/tutorials/beginner/deep_learning_60min_blitz.html}{60 minute blitz} to learn PyTorch. There is a notebook available from Kaggle's website project \href{https://www.kaggle.com/code/demidova/handwritten-digit-recognition-with-pytorch-fnn}{Handwritten Digit Recognition with Pytorch (FNN)} to show step-by-step instructions on how to build an MLP by using Pytorch. You may borrow the ideas from the notebook to build your own MLP for solving text classification task in this programming question. In a nutshell, you will need to do the following: 
+    \begin{itemize}
+        \item Convert Data to Tensors: PyTorch models require \verb|torch.Tensor| objects. The  \verb|torch.FloatTensor| and \verb|torch.LongTensor| can be used to convert the feature and target vectors to tensors.  
+        \item Create \verb|DataLoader| by using \verb|TensorDataset| and \verb|DataLoader|.
+        \item Create your neural network model by inheriting the \verb|torch.nn.Model|. 
+        \item Initialize your model with \verb|torch.optim.Adam| and learning rate of \verb|0.001| as the optimizer.  
+        For the loss function, it depends on your design of the network, and you want to referenc \href{https://docs.pytorch.org/docs/stable/nn.html#loss-functions}{PyTorch loss function documentation}. For the number of layers and number of hidden units in each layer, please see the ``Evaluate the model" item below.
+        \item To create the training loop, here are main steps in the loop body. Note that the order to call these functions matters. For the number of epochs for this assignment, we will set it to 50.
+        \begin{verbatim}
+outputs = model(X)     # Forward
+loss = criterion(...)  # Compute loss
+optimizer.zero_grad()  # Clear gradients ← MUST BE BEFORE backward()
+loss.backward()        # Compute gradients
+optimizer.step()       # Update weights
+        \end{verbatim}
+    \item Evaluate the model:  You want to experiment with one hidden layer and two hidden layers. 
+        For the one hidden layer model, you will experiment with 32, 64, and 128 hidden units and report the training time and the metrics reported by the \verb|classification_report()| function. 
+        You will then experiment with a two hidden layer model, where each hidden layer has 32, 64, and 128 units and both layers have the same number of hidden units. You will report the training time and the metric reported by \verb|classification_report()| function. 
+    \end{itemize}
+    \item Answer the following questions. 
+    \begin{enumerate}
+        \item (1.5 marks)  For each small, medium, and large text datasets provided,  how many abstracts are in the train split? How many are in the test split?
+        \item (1.5 marks) What was the shape of your \verb|CountVectorizer| matrix 
+        \verb|(X_train_binary)|?
+        \item (9 marks) Paste the classification reports for both the Bernoulli Naive Bayes and MLP models. Which model performed better? 
+        \item (5 marks) Compare Bernoulli Naive Bayes and MLP classification metrics. Why do you think one model performed better than the other? How does the dataset size affect the classification metrics? 
+        \item (3 marks) Compare the training time of the Bernoulli Naive Bayes and MLP models. 
+        In your opinion, was the performance difference worth the extra computational cost and implementation complexity of PyTorch? Explain why the better-performed model outperforms the worse-performed model.
+    \end{enumerate}
+\end{enumerate}
+\begin{solution}
+    \input{soln/q_soln}
+\end{solution}
